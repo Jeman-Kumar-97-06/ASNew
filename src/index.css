@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "GeorgiaRegular";
+  src: url("./assets/fonts/Gelasio-Regular.ttf");
+}
+
+@font-face {
+  font-family: "GeorgiaBold";
+  src: url("./assets/fonts/Gelasio-Bold.ttf");
+}
+
+@font-face {
+  font-family: "NotoSerifRegular";
+  src: url("./assets/fonts/NotoSerif-Regular.ttf");
+}
+
+@font-face {
+  font-family: "NotoSerifBold";
+  src: url("./assets/fonts/NotoSerif-Bold.ttf");
+}
+
+@font-face {
+  font-family: "GeorgiaItalic";
+  src: url("./assets/fonts/Gelasio-Italic.ttf");
+}
+
+body{
+  width:100vw;
+  margin:0;
+  font-family: "GeorgiaRegular"
+};
+
+.georgiaItalic{
+  font-family: "GeorgiaItalic";
+}
+
+.georgiaBold{
+  font-family: "GeorgiaBold";
+}
+
+.georgiaRegular{
+  font-family: "GeorgiaRegular";
+}
+
+.notoSerifRegular{
+  font-family: "NotoSerifRegular";
+}
+
+.notoSerifBold{
+  font-family: "NotoSerifBold";
+}
