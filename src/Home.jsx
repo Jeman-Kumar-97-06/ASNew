@@ -23,11 +23,18 @@ export default function AssetElixirLandingPage() {
       
       // Calculate when the section enters and passes through the viewport
       const totalScrollArea = rect.height;
-      const currentScrollPos = -rect.top;
+      
+      // Adding an offset bias (windowHeight * 0.5) forces the animation math to start
+      // earlier, while the section heading text is still coming up into full view.
+      const currentScrollPos = -rect.top + (windowHeight * 0.35);
       
       // Bound the progress ratio strictly between 0 and 1
-      const progress = Math.min(Math.max(currentScrollPos / (totalScrollArea - windowHeight), 0), 1);
-      setScrollProgress(progress);
+      const linearProgress = Math.min(Math.max(currentScrollPos / (totalScrollArea - windowHeight), 0), 1);
+      
+      // Apply a smooth cubic-bezier curve layout calculation to slow down and smooth out transitions
+      const smoothProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
+      
+      setScrollProgress(smoothProgress);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -209,7 +216,7 @@ export default function AssetElixirLandingPage() {
       </section>
 
       {/* 5. PARALLEL SCROLL-DRIVEN CARD TRACK */}
-      <section ref={sectionRef} className="relative w-full bg-white border-b-2 border-black h-[100vh]">
+      <section ref={sectionRef} className="relative w-full bg-white border-b-2 border-black h-[110vh]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden px-3 sm:px-12 lg:px-20 xl:px-32 py-12">
           
           {/* Header */}
@@ -226,11 +233,11 @@ export default function AssetElixirLandingPage() {
           </div>
 
           {/* Parallel Splitting Canvas Track */}
-          <div className="relative flex items-center justify-center w-full h-[500px] mt-2">
+          <div className="relative flex items-center justify-center w-full h-[500px] mt-10 pt-3">
             
             {/* Card 1: Slides smoothly straight to the LEFT */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[490px] bg-neutral-900 text-white rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-neutral-900 text-white rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
               style={{
                 backgroundImage: `url('#')`,
                 transform: `translateX(calc(-115% * ${scrollProgress}))`,
@@ -250,7 +257,7 @@ export default function AssetElixirLandingPage() {
 
             {/* Card 2: Locks stably directly in the CENTER */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[490px] bg-[#FACC15] text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-[#FACC15] text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-cover bg-center"
               style={{
                 backgroundImage: `url('#')`,
                 zIndex: 20,
@@ -269,7 +276,7 @@ export default function AssetElixirLandingPage() {
 
             {/* Card 3: Slides smoothly straight to the RIGHT */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[490px] bg-orange-200 text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-orange-200 text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
               style={{
                 backgroundImage: `url('#')`,
                 transform: `translateX(calc(115% * ${scrollProgress}))`,
@@ -292,7 +299,7 @@ export default function AssetElixirLandingPage() {
         </div>
       </section>
 
-      {/* NEW: BENTO STORY LAYOUT (From Screenshot from 2026-07-03 22-51-29.jpg) */}
+      {/* NEW: BENTO STORY LAYOUT */}
       <section id="human-side" className="py-24 bg-[#FAF5EF] border-b-2 border-black w-full">
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
           
@@ -472,33 +479,33 @@ export default function AssetElixirLandingPage() {
       </section>
 
       {/* 8. BOTTOM CTA SECTION */}
-<section id="contact" className="py-24 bg-white border-t border-black w-full">
-  <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
-    
-    {/* Top Row: Title & Button Flex Layout */}
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12">
-      <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-black leading-tight max-w-2xl">
-        Ready to find your <br />Financial elixir?
-      </h2>
-      <div className="shrink-0">
-        <button className="bg-[#FACC15] text-black hover:bg-[#EAB308] px-8 py-4 rounded-[1.25rem] text-lg font-bold tracking-normal transition duration-200 shadow-sm whitespace-nowrap">
-          Book a Free Consultation
-        </button>
-      </div>
-    </div>
+      <section id="contact" className="py-24 bg-white border-t border-black w-full">
+        <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
+          
+          {/* Top Row: Title & Button Flex Layout */}
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-black leading-tight max-w-2xl">
+              Ready to find your <br />Financial elixir?
+            </h2>
+            <div className="shrink-0">
+              <button className="bg-[#FACC15] text-black hover:bg-[#EAB308] px-8 py-4 rounded-[1.25rem] text-lg font-bold tracking-normal transition duration-200 shadow-sm whitespace-nowrap">
+                Book a Free Consultation
+              </button>
+            </div>
+          </div>
 
-    {/* Bottom Content: Descriptive copy lines */}
-    <div className="space-y-6 text-base sm:text-lg lg:text-xl font-medium text-black/90 max-w-6xl leading-relaxed">
-      <p>
-        Wherever you are in life, a thoughtful conversation about your goals, your responsibilities, and the future you want to build is always a good place to start. We would love to be part of that journey with you.
-      </p>
-      <p>
-        If you are looking for guidance that feels personal, honest, and built around your life, we would be glad to connect.
-      </p>
-    </div>
+          {/* Bottom Content: Descriptive copy lines */}
+          <div className="space-y-6 text-base sm:text-lg lg:text-xl font-medium text-black/90 max-w-6xl leading-relaxed">
+            <p>
+              Wherever you are in life, a thoughtful conversation about your goals, your responsibilities, and the future you want to build is always a good place to start. We would love to be part of that journey with you.
+            </p>
+            <p>
+              If you are looking for guidance that feels personal, honest, and built around your life, we would be glad to connect.
+            </p>
+          </div>
 
-  </div>
-</section>
+        </div>
+      </section>
 
       {/* 9. FOOTER */}
       <footer className="bg-black text-white/60 pt-16 pb-8 w-full">
