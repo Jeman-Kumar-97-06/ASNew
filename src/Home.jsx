@@ -8,37 +8,54 @@ import Oldwoman from './assets/oldwomanmug.png'
 import ManH from './assets/manheadache.png'
 import WomanH from './assets/WomanHeadache.png'
 import Man from './assets/manlooking.png'
+import Invest from './assets/DIYinvestment.png'
+import PlannRe from './assets/PlanningRetirment.png'
+import Kohli from './assets/ViratKohli.png'
+import vid from './assets/HelpingHand.webm'
+import StatsIndicatorBar from './StatsHome';
 
 export default function AssetElixirLandingPage() {
-  // State to track scroll expansion progress (0 to 1) for the media stack section
   const [scrollProgress, setScrollProgress] = useState(0);
+  // State tracking progress specifically for the profile section scroll lift
+  const [profileScrollProgress, setProfileScrollProgress] = useState(0);
+  
   const sectionRef = useRef(null);
+  const profileSectionRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (!sectionRef.current) return;
-      
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      
-      // Calculate when the section enters and passes through the viewport
-      const totalScrollArea = rect.height;
-      
-      // Adding an offset bias (windowHeight * 0.5) forces the animation math to start
-      // earlier, while the section heading text is still coming up into full view.
-      const currentScrollPos = -rect.top + (windowHeight * 0.35);
-      
-      // Bound the progress ratio strictly between 0 and 1
-      const linearProgress = Math.min(Math.max(currentScrollPos / (totalScrollArea - windowHeight), 0), 1);
-      
-      // Apply a smooth cubic-bezier curve layout calculation to slow down and smooth out transitions
-      const smoothProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
-      
-      setScrollProgress(smoothProgress);
+      // 1. Parallel Cards Track Scroll Calculation
+      if (sectionRef.current) {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        const totalScrollArea = rect.height;
+        const currentScrollPos = -rect.top + (windowHeight * 0.15);
+        const linearProgress = Math.min(Math.max(currentScrollPos / (totalScrollArea - windowHeight), 0), 1);
+        const smoothProgress = linearProgress * linearProgress * (3 - 2 * linearProgress);
+        setScrollProgress(smoothProgress);
+      }
+
+      // 2. Profile Section Quote Slip Up Calculation
+      if (profileSectionRef.current) {
+        const rect = profileSectionRef.current.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+        
+        // Starts tracking as soon as the top of the profile section enters the viewport baseline
+        const startTarget = windowHeight * 0.2;
+        const endTarget = 0;
+        
+        const currentProgress = (startTarget - rect.top) / (startTarget - endTarget);
+        const clampedProgress = Math.min(Math.max(currentProgress, 0), 1);
+        
+        // Smooth out the progress tracking interpolation frame
+        const smoothProfileProgress = clampedProgress * clampedProgress * (3 - 2 * clampedProgress);
+        // const smoothProfileProgress = Math.pow(clampedProgress, 3);
+        setProfileScrollProgress(smoothProfileProgress);
+        // setProfileScrollProgress(clampedProgress)
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    // Trigger initially to establish starting coordinate frames
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
@@ -56,17 +73,17 @@ export default function AssetElixirLandingPage() {
       <section className="relative bg-white pt-40 w-full">
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <div className="lg:col-span-6 flex flex-col justify-center">
             <span className="text-s tracking-widest notoSerifBold text-black mb-4 bg-yellow-400 rounded-[2rem] inline-block p-3 self-start">
               Your Personal Financial Planner
             </span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-black tracking-tight text-black leading-none mb-6">
+            <h1 className="text-[50px] sm:text-xl lg:text-[90px] xl:text-[100px] font-black tracking-tight text-black leading-none mb-6">
               With You, <br />
-              <span className=" rounded-[2rem] text-orange-400 my-1 inline-block">Through <span className='text-black'>It All.</span></span>
+              <span className=" rounded-[2rem] text-[#FA9632] my-1 inline-block">Through <span className='text-black'>It All.</span></span>
             </h1>
             <p className="text-base text-xl sm:text-lg text-black max-w-xl mb-8 leading-relaxed">
-              Financial advice is easy to find. What is rare is someone who first takes the time to understand your story, your responsibilities, your life, and the future you are trying to build.<br />
-              <strong className="text-black block mt-4 font-bold uppercase tracking-wide">That is where every conversation at Asset Elixir begins. </strong>
+              Financial advice is easy to find. What is rare is someone who first takes the time to understand your story, your responsibilities, your life, and the future you are trying to build. That is where every conversation at Asset Elixir begins<br />
+              <strong className="text-black block mt-4 font-bold  tracking-wide"></strong>
             </p>
             <div className="flex flex-col sm:flex-row gap-4 items-start">
               <button className="rounded-[2rem] bg-yellow-400 text-black font-bold uppercase tracking-wider p-4 transition w-full sm:w-auto text-center">
@@ -75,19 +92,24 @@ export default function AssetElixirLandingPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative flex justify-center">
-            <div 
-              className="w-full max-w-xl aspect-[4/3] overflow-hidden relative border-4 border-black bg-cover bg-center shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] rounded-[2rem]"
-              style={{ backgroundImage: `url(${Help})` }}
-            >
-              <div className="absolute inset-0 bg-black/5" />
+          <div className="lg:col-span-6 relative flex justify-center w-full">
+            <div className="w-full aspect-[4/2.9] overflow-hidden relative bg-black rounded-[2rem]">
+              <video
+                src={`${vid}`}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover absolute inset-0"
+              />
+              <div className="absolute inset-0 bg-black/5 pointer-events-none" />
             </div>
           </div>
 
         </div>
 
         {/* Featured In Bar */}
-        <div className="w-full bg-orange-200 mt-20 py-12 left-0 right-0">
+        <div className="w-full bg-[#fcf5ee] mt-20 py-12 left-0 right-0">
           <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
             <p className="text-xs font-black text-black/40 uppercase tracking-widest text-center mb-6">
               Featured In:
@@ -103,27 +125,24 @@ export default function AssetElixirLandingPage() {
       </section>
 
       {/* 3. FOUNDER PROFILE SECTION */}
-      <section id="about" className="bg-white border-b-2 border-black w-full p-0 overflow-hidden">
+      <section ref={profileSectionRef} id="about" className="bg-white border-b-2 border-black w-full p-0 overflow-hidden">
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-0 items-stretch">
           
-          <div className="lg:col-span-5 w-full relative h-[600px] lg:h-auto min-h-[550px]">
+          <div className="lg:col-span-7 w-full relative h-[600px] lg:h-auto min-h-[550px]">
             <img 
               src={Profile} 
               alt="Shivam Pathak - The person behind Asset Elixir"
               className="w-full h-full object-cover object-center absolute inset-0"
             />
             <div className="absolute bottom-8 left-8 sm:left-12 lg:left-20 xl:left-32 z-10 hidden sm:block pointer-events-none">
-              <p className="text-white text-xl lg:text-2xl font-light tracking-wide drop-shadow-md">The person behind</p>
-              <h3 className="text-[#FACC15] text-4xl lg:text-5xl font-black uppercase tracking-tight drop-shadow-md">Asset Elixir</h3>
+              <p className="text-white text-[60px] lg:text-[60px] font-light tracking-wide drop-shadow-md notoSerifRegular">The person behind</p>
+              <h3 className="text-[#FACC15] text-[90px] lg:text-[120px] font-black uppercase tracking-tight drop-shadow-md mbb">Asset Elixir</h3>
             </div>
           </div>
 
-          <div className="lg:col-span-7 text-black flex flex-col justify-center py-20 px-4 sm:pl-16 sm:pr-12 lg:pl-20 lg:pr-20 xl:pl-24 xl:pr-32">
-            <div className="mb-0">
-              
-            </div>
-
-            <div className="space-y-6 text-2xl sm:text-2xl leading-relaxed pt-2 text-black georgiaRegular">
+          <div className="lg:col-span-5 text-black flex flex-col justify-between pt-20 pb-0 px-4 sm:pl-16 sm:pr-12 lg:pl-16 lg:pr-16 xl:pl-20 xl:pr-24">
+            
+            <div className="space-y-6 text-2xl sm:text-2xl leading-relaxed pt-2 text-black georgiaRegular mb-8">
               <p>
                 Over the past decade, I have had the opportunity to work closely with individuals and families at different stages of life, helping them make financial decisions that fit the life they want to build. 
               </p>
@@ -138,11 +157,26 @@ export default function AssetElixirLandingPage() {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 w-full space-y-6">
-              <blockquote className="georgiaItalic text-5xl text-black bg-yellow-400 p-5 rounded-2xl">
-                <span className='text-white'>"</span>The Richest People I Know Are Not The Highest Earners.<span className='text-white'>"</span><br/>
-                <span className='notoSerifBold text-3xl'>Shivam Pathak</span><span className='notoSerifRegular text-3xl'>, CFP®</span><br/>
-                <span className='notoSerifRegular text-3xl'>Founder, AssetElixir</span>
+            {/* Quote Card: Animated with dynamic translateY to smoothly slip up into frame on scroll */}
+            <div 
+              className="w-full mt-auto transition-transform duration-75 ease-out"
+              style={{
+                transform: `translateY(calc(180px * (1 - ${profileScrollProgress})))`,
+              }}
+            >
+              <blockquote className="georgiaItalic text-5xl text-black bg-[#FACC15] p-10 pt-12 pb-12 rounded-t-[2.5rem] rounded-b-none relative overflow-hidden">
+                <span className="absolute top-4 left-6 text-white text-[120px] font-serif opacity-90 leading-none pointer-events-none">“</span>
+                <span className="absolute bottom-16 right-8 text-white text-[120px] font-serif opacity-90 leading-none pointer-events-none">”</span>
+                
+                <div className="relative z-10 pl-6 pr-6">
+                  <p className="mb-8 leading-tight text-black font-medium">
+                    The Richest People I Know Are Not The Highest Earners.
+                  </p>
+                  <footer className="not-italic">
+                    <span className="notoSerifBold text-3xl block text-black">Shivam Pathak</span>
+                    <span className="notoSerifRegular text-2xl text-black/70 block mt-1">Founder, AssetElixir <span className="text-xl font-sans font-bold text-black/50 ml-1">CFP®</span></span>
+                  </footer>
+                </div>
               </blockquote>
             </div>
 
@@ -152,44 +186,14 @@ export default function AssetElixirLandingPage() {
       </section>
 
       {/* Trust Indicators / Stats Bar */}
-      <div className="w-full bg-orange-200 border-y border-black/10 py-14 left-0 right-0">
-        <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 md:gap-0 md:divide-x md:divide-black text-black">
-            
-            {/* Stat 1 */}
-            <div className="flex flex-col justify-center items-start md:pl-8">
-              <h3 className="text-5xl lg:text-6xl font-serif font-medium tracking-tight text-black mb-1">10+</h3>
-              <p className="text-xs lg:text-sm font-sans font-bold text-black tracking-wide">Years of Experience</p>
-            </div>
-
-            {/* Stat 2 */}
-            <div className="flex flex-col justify-center items-start md:pl-12">
-              <h3 className="text-5xl lg:text-6xl font-serif font-medium tracking-tight text-black mb-1">1000+</h3>
-              <p className="text-xs lg:text-sm font-sans font-bold text-black tracking-wide">Families guided</p>
-            </div>
-
-            {/* Stat 3 */}
-            <div className="flex flex-col justify-center items-start md:pl-12">
-              <h3 className="text-5xl lg:text-6xl font-serif font-medium tracking-tight text-black mb-1">CFP</h3>
-              <p className="text-xs lg:text-sm font-sans font-bold text-black tracking-wide">Certified Financial planner</p>
-            </div>
-
-            {/* Stat 4 */}
-            <div className="flex flex-col justify-center items-start md:pl-12">
-              <h3 className="text-5xl lg:text-6xl font-serif font-light tracking-tight text-black mb-1">Fiduciary</h3>
-              <p className="text-xs lg:text-sm font-sans font-bold text-black tracking-wide">Your interest, always first</p>
-            </div>
-
-          </div>
-        </div>
-      </div>
-
+      <StatsIndicatorBar/>
+      
       {/* 4. SERVICES SECTION */}
       <section id="services" className="py-24 bg-white border-b-2 border-black w-full">
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
           
           <div className="mb-16 max-w-4xl">
-            <span className="text-orange-400 notoSerifRegular inline-block rounded-[2rem] py-2 font-bold text-m tracking-wide mb-4">
+            <span className="text-[#FA9632] notoSerifRegular inline-block rounded-[2rem] py-2 font-bold text-m tracking-wide mb-4">
               What we offer
             </span>
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black tracking-tight leading-none font-serif">
@@ -221,7 +225,7 @@ export default function AssetElixirLandingPage() {
           
           {/* Header */}
           <div className="mb-9 max-w-4xl z-10 bg-white/90 backdrop-blur-xs py-2 rounded-xl">
-            <span className="text-xl inline-block rounded-[2rem] font-black tracking-widest text-orange-400 block mb-2">
+            <span className="text-xl inline-block rounded-[2rem] font-black tracking-widest text-[#FA9632] block mb-2">
               Perspectives on Money & Life
             </span>
             <h2 className="text-3xl sm:text-2xl lg:text-4xl font-black text-black tracking-tight mb-1">
@@ -233,65 +237,71 @@ export default function AssetElixirLandingPage() {
           </div>
 
           {/* Parallel Splitting Canvas Track */}
-          <div className="relative flex items-center justify-center w-full h-[500px] mt-10 pt-3">
+          <div className="relative flex items-center justify-center w-full h-[500px] mt-2">
             
-            {/* Card 1: Slides smoothly straight to the LEFT */}
+            {/* Card 1: Financial Planning */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-neutral-900 text-white rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[570px] border-4 border-black flex flex-col overflow-hidden transition-transform duration-75 ease-out bg-cover bg-center"
               style={{
-                backgroundImage: `url('#')`,
+                backgroundImage: `url(${Invest})`,
                 transform: `translateX(calc(-115% * ${scrollProgress}))`,
                 zIndex: 30,
               }}
             >
-              <div>
-                <h3 className="text-2xl font-black uppercase border-b border-white/20 pb-4 mb-6">Financial Planning</h3>
-                <h4 className="text-lg font-bold leading-snug mb-4">
-                  Retiring with a large EPF corpus? Here's how to allocate money across fixed income and mutual funds
-                </h4>
+              <div className="w-full h-full bg-neutral-900/60 backdrop-blur-xs p-8 flex flex-col justify-between text-white">
+                <div>
+                  <h3 className="text-2xl font-black uppercase border-b border-white/20 pb-4 mb-6">Financial Planning</h3>
+                  <h4 className="text-lg font-bold leading-snug mb-4">
+                    Retiring with a large EPF corpus? Here's how to allocate money across fixed income and mutual funds
+                  </h4>
+                </div>
+                <p className="text-sm text-neutral-300 leading-relaxed">
+                  A thoughtful financial roadmap that brings together your income, savings, investments, responsibilities, and long-term goals into one clear direction.
+                </p>
               </div>
-              <p className="text-sm text-neutral-300 leading-relaxed">
-                A thoughtful financial roadmap that brings together your income, savings, investments, responsibilities, and long-term goals into one clear direction.
-              </p>
             </div>
 
-            {/* Card 2: Locks stably directly in the CENTER */}
+            {/* Card 2: Retirement Planning */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-[#FACC15] text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[570px] border-4 border-black flex flex-col overflow-hidden bg-cover bg-center"
               style={{
-                backgroundImage: `url('#')`,
+                backgroundImage: `url(${Kohli})`,
                 zIndex: 20,
               }}
             >
-              <div>
-                <h3 className="text-2xl font-black uppercase border-b border-black/20 pb-4 mb-6">Retirement Planning</h3>
-                <h4 className="text-lg font-black leading-snug mb-4">
-                  What Virat Kohli's Test career teaches us about winning in personal finance?
-                </h4>
+              <div className="w-full h-full bg-[#FACC15]/60 backdrop-blur-xs p-8 flex flex-col justify-between text-black">
+                <div>
+                  <h3 className="text-2xl font-black uppercase border-b border-black/20 pb-4 mb-6">Retirement Planning</h3>
+                  <h4 className="text-lg font-black leading-snug mb-4">
+                    What Virat Kohli's Test career teaches us about winning in personal finance?
+                  </h4>
+                </div>
+                <p className="text-sm text-black/80 font-bold leading-relaxed">
+                  We help you build a retirement strategy that supports the lifestyle, peace of mind, and financial freedom you want for the years ahead.
+                </p>
               </div>
-              <p className="text-sm text-black/80 font-bold leading-relaxed">
-                We help you build a retirement strategy that supports the lifestyle, peace of mind, and financial freedom you want for the years ahead.
-              </p>
             </div>
 
-            {/* Card 3: Slides smoothly straight to the RIGHT */}
+            {/* Card 3: Wealth Planning */}
             <div 
-              className="absolute w-[310px] sm:w-[350px] h-[575px] bg-orange-200 text-black rounded-[2.5rem] p-8 border-4 border-black flex flex-col justify-between shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-transform duration-75 ease-out bg-cover bg-center"
+              className="absolute w-[310px] sm:w-[350px] h-[570px] border-4 border-black flex flex-col overflow-hidden transition-transform duration-75 ease-out bg-cover bg-center"
               style={{
-                backgroundImage: `url('#')`,
+                backgroundImage: `url(${PlannRe})`,
                 transform: `translateX(calc(115% * ${scrollProgress}))`,
                 zIndex: 10,
               }}
             >
-              <div>
-                <h3 className="text-2xl font-black uppercase border-b border-black/20 pb-4 mb-6">Wealth Planning</h3>
-                <h4 className="text-lg font-black leading-snug mb-4">
-                  DIY investing is rising — but you still need help with your money
-                </h4>
+              <div className="w-full h-full bg-[#FCF5EE] backdrop-blur-xs p-8 flex flex-col justify-between text-black">
+                <div>
+                  <h3 className="text-2xl font-black uppercase border-b border-black/20 pb-4 mb-6">Wealth Planning</h3>
+                  <h4 className="text-lg font-black leading-snug mb-4">
+                    DIY investing is rising — but you still need help with your money
+                  </h4>
+                </div>
+                <p className="text-sm text-black/80 font-bold leading-relaxed">
+                  A thoughtful approach to growing and managing wealth through decisions that align with your responsibilities, future goals, and the life you want to create for yourself and your family.
+                </p>
               </div>
-              <p className="text-sm text-black/80 font-bold leading-relaxed">
-                A thoughtful approach to growing and managing wealth through decisions that align with your responsibilities, future goals, and the life you want to create for yourself and your family.
-              </p>
             </div>
 
           </div>
@@ -304,7 +314,7 @@ export default function AssetElixirLandingPage() {
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
           
           <div className="mb-12 max-w-4xl">
-            <span className="text-orange-400 font-black tracking-widest text-xl block mb-2 notoSerifRegular">
+            <span className="text-['#FA9632'] font-black tracking-widest text-xl block mb-2 notoSerifRegular">
               Human Side
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black tracking-tight notoSerifRegular leading-tight">
@@ -312,15 +322,12 @@ export default function AssetElixirLandingPage() {
             </h2>
           </div>
 
-          {/* Grid Blueprint Structure */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
-            {/* Left Block Space (8 Columns Wide) */}
             <div className="lg:col-span-8 flex flex-col gap-6">
               
-              {/* Top Row Wide Component */}
               <div 
-                className="w-full h-[360px] sm:h-[400px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)] flex flex-col justify-end p-6 sm:p-10 text-white group cursor-pointer"
+                className="w-full h-[360px] sm:h-[400px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.05)] flex flex-col justify-end p-6 sm:p-10 text-white group cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.03]"
                 style={{ backgroundImage: `url(${Thinking})` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
@@ -332,11 +339,10 @@ export default function AssetElixirLandingPage() {
                 </div>
               </div>
 
-              {/* Bottom Row Two-Column Split */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 
                 <div 
-                  className="w-full h-[300px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer"
+                  className="w-full h-[300px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.03]"
                   style={{ backgroundImage: `url(${Man})` }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
@@ -349,7 +355,7 @@ export default function AssetElixirLandingPage() {
                 </div>
 
                 <div 
-                  className="w-full h-[300px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer"
+                  className="w-full h-[300px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.03]"
                   style={{ backgroundImage: `url(${Oldwoman})` }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
@@ -365,11 +371,10 @@ export default function AssetElixirLandingPage() {
 
             </div>
 
-            {/* Right Block Space (4 Columns Wide Vertical Stack) */}
             <div className="lg:col-span-4 flex flex-col sm:grid sm:grid-cols-2 lg:flex lg:flex-col gap-6">
               
               <div 
-                className="w-full h-[330px] lg:h-[340px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer"
+                className="w-full h-[330px] lg:h-[340px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.03]"
                 style={{ backgroundImage: `url(${WomanH})` }}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
@@ -382,7 +387,7 @@ export default function AssetElixirLandingPage() {
               </div>
 
               <div 
-                className="w-full h-[330px] lg:h-[340px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer"
+                className="w-full h-[330px] lg:h-[340px] rounded-[2rem] bg-cover bg-center relative overflow-hidden border-2 border-black/10 flex flex-col justify-end p-6 text-white group cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.03]"
                 style={{ backgroundImage: `url(${ManH})`}}
               >
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
@@ -407,7 +412,7 @@ export default function AssetElixirLandingPage() {
           
           <div className="mb-12">
             <div>
-              <span className="text-xl tracking-widest text-orange-400 rounded-[2rem] block mb-2 self-start max-w-max notoSerifRegular">Perspectives on Money & Life</span>
+              <span className="text-xl tracking-widest text-[#FA9632] rounded-[2rem] block mb-2 self-start max-w-max notoSerifRegular">Perspectives on Money & Life</span>
               <h2 className="text-3xl font-black mb-1 text-black tracking-tight notoSerifRegular">Thoughtful Perspectives</h2>
             </div>
             <p className="text-black text-m font-medium max-w-full mt-4 md:mt-0 georgiaRegular">
@@ -450,7 +455,7 @@ export default function AssetElixirLandingPage() {
       <section id="testimonials" className="py-24 bg-white text-white w-full overflow-hidden">
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32 mb-16">
           <div className="max-w-3xl">
-            <span className="text-xl font-black tracking-widest text-orange-400 block mb-2">What Clients Say</span>
+            <span className="text-xl font-black tracking-widest text-[#FA9632] block mb-2">What Clients Say</span>
             <h2 className="text-3xl font-black text-black notoSerifRegular tracking-tight sm:text-4xl">People we have had the privilege of working with.</h2>
             <p className="text-black mt-4 text-xl sm:text-xl leading-relaxed">
               Our measure of success is simple—whether the people we work with feel more confident, more prepared, and more at ease about the future they are building. The relationships we build are long-term.
@@ -482,7 +487,6 @@ export default function AssetElixirLandingPage() {
       <section id="contact" className="py-24 bg-white border-t border-black w-full">
         <div className="w-full px-4 sm:px-12 lg:px-20 xl:px-32">
           
-          {/* Top Row: Title & Button Flex Layout */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-black leading-tight max-w-2xl">
               Ready to find your <br />Financial elixir?
@@ -494,7 +498,6 @@ export default function AssetElixirLandingPage() {
             </div>
           </div>
 
-          {/* Bottom Content: Descriptive copy lines */}
           <div className="space-y-6 text-base sm:text-lg lg:text-xl font-medium text-black/90 max-w-6xl leading-relaxed">
             <p>
               Wherever you are in life, a thoughtful conversation about your goals, your responsibilities, and the future you want to build is always a good place to start. We would love to be part of that journey with you.
