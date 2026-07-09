@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import ServicesAccordionSection from './Accordian';
 import AssetElixirHeader from './Navbar';
 import Profile from './assets/Profile_pic.png';
-import Help from './assets/image-18.png';
 import Thinking from './assets/image-19.png'
 import Oldwoman from './assets/oldwomanmug.png'
 import ManH from './assets/manheadache.png'
@@ -291,7 +290,7 @@ export default function AssetElixirLandingPage() {
                 zIndex: 10,
               }}
             >
-              <div className="w-full h-full bg-[#FCF5EE] backdrop-blur-xs p-8 flex flex-col justify-between text-black">
+              <div className="w-full h-full bg-[#FA9632]/60 backdrop-blur-xs p-8 flex flex-col justify-between text-black">
                 <div>
                   <h3 className="text-2xl font-black uppercase border-b border-black/20 pb-4 mb-6">Wealth Planning</h3>
                   <h4 className="text-lg font-black leading-snug mb-4">
