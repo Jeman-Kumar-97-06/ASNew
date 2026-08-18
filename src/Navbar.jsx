@@ -1,5 +1,6 @@
 import React from 'react';
 import Logo from './assets/Blacklogo.png';
+import {Link} from 'react-router-dom';
 
 export default function AssetElixirHeader() {
   return (
@@ -12,18 +13,19 @@ export default function AssetElixirHeader() {
         <div className="flex items-center gap-2 cursor-pointer">
           <div className="flex items-center justify-center bg-black">
             {/* <span className="text-3xl font-serif tracking-tighter lowercase font-black select-none"> */}
-              <img src={`${Logo}`} className='h-[55px]'/>
+              <Link to="/"><img src={`${Logo}`} className='h-[55px]'/></Link>
             {/* </span> */}
           </div>
         </div>
 
         {/* Center: Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-10 text-base font-medium text-white/90">
-          <a href="#about" className="hover:text-[#FACC15] transition duration-200">About us</a>
-          <a href="#calculator" className="hover:text-[#FACC15] transition duration-200">Calculator</a>
-          <a href="#testimonials" className="hover:text-[#FACC15] transition duration-200">Testimonial</a>
-          <a href="#services" className="hover:text-[#FACC15] transition duration-200">Services</a>
-          <a href="#contact" className="hover:text-[#FACC15] transition duration-200">Contact us</a>
+        <nav className="hidden lg:flex items-center gap-10 text-base font-medium text-[20px] text-white">
+          <Link to="#about" className="hover:text-[#FACC15] transition duration-200">Why Elixir</Link>
+          <Link to="#calculator" className="hover:text-[#FACC15] transition duration-200">Calculator</Link>
+          <Link to="/human-side" className="hover:text-[#FACC15] transition duration-200">Human Side</Link>
+          <Link to="/testimonials" className="hover:text-[#FACC15] transition duration-200">Testimonial</Link>
+          <Link to="/services" className="hover:text-[#FACC15] transition duration-200">Services</Link>
+          <Link to="#contact" className="hover:text-[#FACC15] transition duration-200">Contact us</Link>
         </nav>
 
         {/* Right Side: CTA Button */}

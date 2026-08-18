@@ -16,77 +16,73 @@ export default function ServicesAccordionSection() {
       ],
       bgColor: "bg-[#FACC15]", // Yellow
       textColor: "text-black",
-      bulletColor: "bg-white"
+      bulletColor: "bg-black"
     },
     {
       num: "2.",
       title: "Portfolio Review",
       items: [
-        "Asset Allocation Alignment",
-        "Risk Profiling Check",
-        "Underperformance Pruning",
-        "Cost & Fee Optimization"
+        "Investment Review",
+        "Mutual Fund Planning",
+        "Asset Allocation",
+        "Wealth Creation Strategy"
       ],
       bgColor: "bg-black", // Black
       textColor: "text-white",
-      bulletColor: "bg-[#FACC15]"
+      bulletColor: "bg-white"
     },
     {
       num: "3.",
       title: "Protection Planning",
       items: [
-        "Life Insurance Optimization",
-        "Health & Critical Illness Shield",
-        "Emergency Fund Structure",
-        "Income Replacement Maps"
+        "Life Insurance Planning",
+        "Health Insurance Guidance",
+        "Risk Management Planning",
       ],
       bgColor: "bg-[#FACC15]",
       textColor: "text-black",
-      bulletColor: "bg-white"
+      bulletColor: "bg-black"
     },
     {
       num: "4.",
       title: "Retirement Planning",
       items: [
-        "Corpus Runaway Models",
-        "EPF/PPF Optimization",
-        "Post-Retirement Cashflows",
-        "Inflation Proofing Strategy"
+        "Retirement Corpus Planning",
+        "Retirement Income Strategy",
+        "Early Retirement Planning",  
       ],
       bgColor: "bg-black",
       textColor: "text-white",
-      bulletColor: "bg-[#FACC15]"
+      bulletColor: "bg-white"
     },
     {
       num: "5.",
       title: "Tax Planning",
       items: [
-        "CTC Structural Optimization",
-        "Capital Gains Tax Strategy",
-        "Section Deductions Maxing",
-        "Legacy Tax Architecture"
+        "LTCG Exemption Planning",
+        "Tax-Efficient Investment Selection",
+        "Tax-Efficient Withdrawl Planning"
       ],
       bgColor: "bg-[#FACC15]",
       textColor: "text-black",
-      bulletColor: "bg-white"
+      bulletColor: "bg-black"
     },
     {
       num: "6.",
       title: "Life Stage Planning",
       items: [
-        "Marriage & Home Asset Goals",
-        "Children's Education Funds",
-        "Sabbatical & Business Runway",
-        "Legacy & Estate Distribution"
+        "Young Earners Planning",
+        "Family Stage Planning",
+        "Pre-Retirement Planning",
       ],
       bgColor: "bg-black",
       textColor: "text-white",
-      bulletColor: "bg-[#FACC15]"
+      bulletColor: "bg-white"
     }
   ];
 
   return (
-    <div className="flex h-[520px] gap-3 items-stretch w-full select-none">
+    <div className="flex h-[520px] gap-0 items-stretch w-full select-none">
       {servicesData.map((service, idx) => {
         const isActive = activeIdx === idx;
         
@@ -105,21 +101,21 @@ export default function ServicesAccordionSection() {
             {/* COLLAPSED STATE: Native vertical writing mode with strict contrast colors */}
             {!isActive ? (
               <div 
-                className={`h-full w-full flex items-center justify-center font-bold text-lg sm:text-xl uppercase tracking-wider ${service.textColor}`}
-                style={{ 
-                  writingMode: 'vertical-rl', 
-                  transform: 'rotate(180deg)' // Keeps numbers top and readable upward
-                }}
-              >
-                <span className="mt-2 font-medium">{service.num}</span>
-                <span>{service.title}</span>
-              </div>
+    className={`h-full w-full flex items-center justify-start font-bold text-lg sm:text-xl capitalize tracking-wider ${service.textColor}`}
+    style={{ 
+      writingMode: 'vertical-rl', 
+      transform: 'rotate(180deg)' // Keeps numbers top and readable upward
+    }}
+  >
+    <span className="mb-4 font-medium text-2xl">{service.num}</span>
+    <span>{service.title}</span>
+  </div>
             ) : (
               /* EXPANDED STATE */
               <>
                 <div className={`flex gap-3 items-center w-full border-b pb-4 border-current/10 ${service.textColor}`}>
-                  <span className="text-lg font-semibold">{service.num}</span>
-                  <h3 className="text-xl sm:text-3xl font-black uppercase tracking-wide">
+                  <span className="text-3xl font-semibold">{service.num}</span>
+                  <h3 className="text-xl sm:text-3xl font-black Capitalize tracking-wide">
                     {service.title}
                   </h3>
                 </div>
@@ -128,7 +124,7 @@ export default function ServicesAccordionSection() {
                 <div className="my-auto space-y-4 animate-fadeIn">
                   {service.items.map((bullet, bIdx) => (
                     <div key={bIdx} className="flex items-center gap-4">
-                      <span className="w-2.5 h-2.5 rotate-45 shrink-0 shadow-sm bg-current" />
+                      <span className={`w-2.5 h-2.5 rotate-45 shrink-0 shadow-sm ${service.bulletColor}`} />
                       <p className={`text-base sm:text-xl font-bold tracking-wide whitespace-nowrap ${service.textColor}`}>
                         {bullet}
                       </p>

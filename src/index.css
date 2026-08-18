@@ -2,12 +2,12 @@
 
 @font-face {
   font-family: "GeorgiaRegular";
-  src: url("./assets/fonts/Gelasio-Regular.ttf");
+  src: url("./assets/fonts/georgia.ttf");
 }
 
 @font-face {
   font-family: "GeorgiaBold";
-  src: url("./assets/fonts/Gelasio-Bold.ttf");
+  src: url("./assets/fonts/georgiab.ttf");
 }
 
 @font-face {
@@ -22,7 +22,7 @@
 
 @font-face {
   font-family: "GeorgiaItalic";
-  src: url("./assets/fonts/Gelasio-Italic.ttf");
+  src: url("./assets/fonts/georgiai.ttf");
 }
 
 @font-face {
@@ -41,7 +41,7 @@
 }
 
 body{
-  width:100vw;
+  width:100%;
   margin:0;
   font-family: "GeorgiaRegular"
 };
