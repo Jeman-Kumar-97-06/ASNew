@@ -1,5 +1,6 @@
 import React from 'react';
 import AssetElixirHeader from './Navbar';
+import PicGraph from './assets/Webpage-Services.jpeg'
 
 export default function AboutUsPage() {
   const principles = [
@@ -125,119 +126,7 @@ export default function AboutUsPage() {
       {/* 4. WHAT SETS US APART (RADIAL CONNECTED MIND-MAP LAYOUT) */}
       {/* 4. WHAT SETS US APART (3-COLUMN EXACT RADIAL LAYOUT) */}
 <section className="py-24 bg-white w-full overflow-hidden">
-  <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-7xl mx-auto">
-    
-    <h2 className="text-4xl sm:text-6xl font-black text-black text-center notoSerifBold mb-24">
-      What Sets Us Apart
-    </h2>
-
-    <div className="w-full max-w-6xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
-        
-        {/* LEFT COLUMN: 3 CARDS */}
-        <div className="lg:col-span-5 flex flex-col gap-16">
-          
-          {/* Card 1: Top Left */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              We Start With Questions, <br /> Not Products
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              Every meaningful financial journey begins with understanding. Before offering advice, we take the time to learn about your goals, responsibilities and the life you're working towards.
-            </p>
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -right-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-          </div>
-
-          {/* Card 2: Middle Left */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              We Focus On Clarity
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              Financial decisions shouldn't feel overwhelming. We simplify complexity into clear, practical guidance, helping you move forward with confidence.
-            </p>
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -right-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-          </div>
-
-          {/* Card 3: Bottom Left */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              We Think Long Term
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              Life changes. Markets change. We believe the best decisions are those that continue to support you through every stage of your journey.
-            </p>
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -right-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-          </div>
-
-        </div>
-
-        {/* MIDDLE COLUMN: VERTICAL SPINE & CENTER CIRCLE */}
-        <div className="hidden lg:flex lg:col-span-2 flex-col items-center justify-between h-full py-8 relative">
-          {/* Top Vertical Line */}
-          <div className="w-[2px] bg-black flex-1" />
-          
-          {/* Center Circular Lighthouse Image */}
-          <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-4 border-black overflow-hidden bg-white shrink-0 my-4 z-10 shadow-md">
-            <img
-              src="PLACEHOLDER_LIGHTHOUSE_IMAGE"
-              alt="Lighthouse"
-              className="w-full h-full object-cover"
-            />
-          </div>
-
-          {/* Bottom Vertical Line */}
-          <div className="w-[2px] bg-black flex-1" />
-        </div>
-
-        {/* RIGHT COLUMN: 3 CARDS */}
-        <div className="lg:col-span-5 flex flex-col gap-16">
-          
-          {/* Card 4: Top Right */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -left-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              We Measure Success <br /> Differently
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              Success isn't measured only by returns. It's measured by confidence, peace of mind and the freedom to enjoy the life you're building.
-            </p>
-          </div>
-
-          {/* Card 5: Middle Right */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -left-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              Every Solution Has A <br /> Purpose
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              Every recommendation should solve a genuine need, support what matters most to you and contribute to your bigger financial picture.
-            </p>
-          </div>
-
-          {/* Card 6: Bottom Right */}
-          <div className="relative bg-white rounded-3xl p-8 border-2 border-black text-center shadow-xs">
-            {/* Branch Line to Center */}
-            <div className="hidden lg:block absolute top-1/2 -left-12 w-12 h-[2px] bg-black translate-y-[-50%]" />
-            <h3 className="text-2xl font-bold text-[#FA9632] mb-3 notoSerifBold">
-              Built Around Your Life
-            </h3>
-            <p className="text-sm sm:text-base text-black/85 georgiaRegular leading-relaxed">
-              No two lives are the same. That's why every solution is thoughtfully shaped around your goals, your responsibilities and your aspirations.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-
-  </div>
+   <img src={PicGraph} />
 </section>
 
       {/* 5. OUR PROCESS */}

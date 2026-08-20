@@ -20,7 +20,7 @@ export default function AssetElixirHeader() {
 
         {/* Center: Navigation Links */}
         <nav className="hidden lg:flex items-center gap-10 text-base font-medium text-[20px] text-white">
-          <Link to="#about" className="hover:text-[#FACC15] transition duration-200">Why Elixir</Link>
+          <Link to="/about-us" className="hover:text-[#FACC15] transition duration-200">Why Elixir</Link>
           <Link to="#calculator" className="hover:text-[#FACC15] transition duration-200">Calculator</Link>
           <Link to="/human-side" className="hover:text-[#FACC15] transition duration-200">Human Side</Link>
           <Link to="/testimonials" className="hover:text-[#FACC15] transition duration-200">Testimonial</Link>
