@@ -4,6 +4,7 @@ import HumanSidePage from './HumanSide.jsx'
 import ServicesPage from './Services.jsx'
 import TestimonialsPage from './Testimonials.jsx'
 import AboutUsPage from './AboutUs.jsx'
+import HumanSideX from "./HumanSideX.jsx";
 
 
 function App() {
@@ -12,11 +13,12 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path='/' element={<AssetElixirLandingPage/>}/>
-          <Route path='/human-side' element={<HumanSidePage/>}/>
+          <Route path='/humanside' element={<HumanSidePage/>}/>
           <Route path='/services' element={<ServicesPage/>}/>
           <Route path='/testimonials' element={<TestimonialsPage/>}/>
           <Route path='/about-us' element={<AboutUsPage/>}/>
-          <Route path='*' element={<Navigate to='/' replace />}/>
+          {/* <Route path='*' element={<Navigate to='/' replace />}/> */}
+          <Route path="/human-side/:id" element={<HumanSideX />} />
         </Routes>
       </BrowserRouter>
       {/* <AssetElixirLandingPage/> */}
