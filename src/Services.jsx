@@ -10,6 +10,15 @@ import RP from './assets/RP.jpg';
 import TP from './assets/TP.jpg';
 import Footer from './Footer';
 
+import card1 from './assets/Services/01.png';
+import card2 from './assets/Services/02.png';
+import card3 from './assets/Services/03.png';
+import card4 from './assets/Services/04.png';
+import card5 from './assets/Services/05.png';
+import card6 from './assets/Services/06.png';
+import card7 from './assets/Services/07.png';
+import card8 from './assets/Services/08.png';
+
 export default function ServicesPage() {
   const timelineRef = useRef(null);
   const [diamondProgress, setDiamondProgress] = useState(0);
@@ -124,58 +133,37 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. SERVICES OVERVIEW GRID */}
-      <section className="py-16 bg-white w-full ">
-        {/* border-b border-black/10 */}
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto space-y-8">
-          
-          {/* Top 6 Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {overviewCards.slice(0, 6).map((card) => (
-              <div
-                key={card.num}
-                className="bg-white rounded-2xl p-8 pt-12 relative shadow-md flex flex-col items-center text-center border border-black/5"
-              >
-                <div className="absolute top-0 left-8 bg-[#FA9632] w-12 h-14 rounded-b-xl flex items-center justify-center shadow-sm">
-                  <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#FA9632] font-black text-sm">
-                    {card.num}
-                  </div>
-                </div>
+      {/* 3. SERVICES OVERVIEW GRID (MATCHES 3-2 ALIGNMENT ON DESKTOP, VERTICAL ON MOBILE) */}
+      {/* 3. SERVICES OVERVIEW GRID */}
+<section className="py-16 bg-white w-full">
+  <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto space-y-6 sm:space-y-8">
+    
+    {/* Row 1 & 2 */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+  <img src={card1} alt="Financial Planning" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+  <img src={card2} alt="Portfolio Review" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+  <img src={card3} alt="Protection Planning" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+  <img src={card4} alt="Retirement Planning" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+  <img src={card5} alt="Tax Planning" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+  <img src={card6} alt="Life Stage Planning" className="w-full h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" />
+</div>
 
-                <h3 className="text-2xl font-bold text-[#FA9632] mb-3 mt-2 notoSerifBold">
-                  {card.title}
-                </h3>
-                <p className="text-[20px] text-black georgiaItalic leading-relaxed">
-                  {card.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+{/* Row 3 */}
+<div className="flex flex-col md:flex-row justify-center gap-6 sm:gap-8">
+  <img 
+    src={card7} 
+    alt="Ongoing Suggestion" 
+    className="w-full md:w-[calc((100%-4rem)/3)] h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" 
+  />
+  <img 
+    src={card8} 
+    alt="Implementation Support" 
+    className="w-full md:w-[calc((100%-4rem)/3)] h-auto object-contain [filter:drop-shadow(0_0_12px_rgba(0,0,0,0.12))]" 
+  />
+</div>
 
-          {/* Bottom 2 Cards */}
-          <div className="flex flex-col md:flex-row justify-center gap-8 max-w-4xl mx-auto">
-            {overviewCards.slice(6, 8).map((card) => (
-              <div
-                key={card.num}
-                className="bg-white rounded-2xl p-8 pt-12 relative shadow-md flex flex-col items-center text-center border border-black/5 w-full md:w-[360px]"
-              >
-                <div className="absolute top-0 left-8 bg-[#FA9632] w-12 h-14 rounded-b-xl flex items-center justify-center shadow-sm">
-                  <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#FA9632] font-black text-sm">
-                    {card.num}
-                  </div>
-                </div>
-
-                <h3 className="text-2xl font-bold text-[#FA9632] mb-3 mt-2 notoSerifBold">
-                  {card.title}
-                </h3>
-                <p className="text-[20px] text-black georgiaItalic leading-relaxed">
-                  {card.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
+  </div>
+</section>
 
       {/* 4. DETAILED SERVICES TIMELINE SECTION WITH SCROLLING DIAMOND */}
       <section ref={timelineRef} className="py-20 bg-white w-full relative overflow-hidden">

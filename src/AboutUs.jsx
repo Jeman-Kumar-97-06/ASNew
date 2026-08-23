@@ -1,6 +1,13 @@
 import React from 'react';
 import AssetElixirHeader from './Navbar';
 import PicGraph from './assets/Webpage-Services.jpeg'
+import iconListen from './assets/Hearing.png'
+import iconPurpose from './assets/BowTie.png'
+import iconRelationships from './assets/ShakeHand.png'
+import sunsetOcean from './assets/oceanSunset.webm'
+import bulb from './assets/Bulb.png'
+import brain from './assets/Brain.png'
+import bulbHand from './assets/BulbOnHand.png'
 
 export default function AboutUsPage() {
   const principles = [
@@ -65,37 +72,73 @@ export default function AboutUsPage() {
       {/* 1. NAVBAR */}
       <AssetElixirHeader />
 
-      {/* 2. HERO SECTION */}
-      <section className="pt-36 sm:pt-44 pb-16 bg-white w-full">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto">
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-black notoSerifBold leading-tight max-w-5xl">
-            We Don't Begin with Your Portfolio. <br />
-            We Begin with You.
-          </h1>
-        </div>
-      </section>
+      {/* 2. HERO SECTION WITH BACKGROUND VIDEO */}
+<section className="relative w-full min-h-[90vh] flex items-center justify-center text-center overflow-hidden">
+  {/* Background Video */}
+  <video
+    autoPlay
+    loop
+    muted
+    playsInline
+    className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
+  >
+    <source src={sunsetOcean} type="video/webm" />
+  </video>
 
-      {/* 3. PRINCIPLES THAT GUIDE US */}
-      <section className="py-16 bg-[#FAF5EF] border-y border-black/10 w-full">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-black notoSerifBold mb-10">
-            The Principles That Guide Us
-          </h2>
+  {/* Dark Overlay */}
+  <div className="absolute inset-0 bg-black/40 z-10" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {principles.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-2xl p-8 sm:p-10 border border-black/5 shadow-xs flex items-center justify-center text-center min-h-[160px]"
-              >
-                <h3 className="text-xl sm:text-2xl text-black notoSerifRegular font-normal leading-snug">
-                  {item.title}
-                </h3>
-              </div>
-            ))}
-          </div>
+  {/* Text Content */}
+  <div className="relative z-20 w-full px-4 sm:px-8 lg:px-12 max-w-6xl mx-auto pt-28 pb-16">
+    <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white notoSerifBold leading-[1.2] drop-shadow-lg">
+      We Don't Begin with Your <span className="text-[#FA9632]">Portfolio.</span> <br />
+      We Begin with <span className="text-[#FA9632]">You.</span>
+    </h1>
+  </div>
+</section>
+
+     {/* 3. PRINCIPLES THAT GUIDE US */}
+<section className="py-20 bg-[#FAF5EF] border-y border-black/10 w-full text-center">
+  <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto">
+    <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-black notoSerifBold mb-16">
+      The Principles That Guide Us
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      
+      {/* Card 1 */}
+      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+        <div className="w-24 h-24 mb-6 flex items-center justify-center">
+          <img src={iconListen} alt="Listen Before We Recommend" className="w-full h-full object-contain" />
         </div>
-      </section>
+        <h3 className="text-xl sm:text-2xl text-black notoSerifRegular font-normal leading-snug">
+          We Listen Before <br /> We Recommend
+        </h3>
+      </div>
+
+      {/* Card 2 */}
+      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+        <div className="w-24 h-24 mb-6 flex items-center justify-center">
+          <img src={iconPurpose} alt="Purpose Before Performance" className="w-full h-full object-contain" />
+        </div>
+        <h3 className="text-xl sm:text-2xl text-black notoSerifRegular font-normal leading-snug">
+          Purpose Before <br /> Performance
+        </h3>
+      </div>
+
+      {/* Card 3 */}
+      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+        <div className="w-24 h-24 mb-6 flex items-center justify-center">
+          <img src={iconRelationships} alt="Relationships Over Transactions" className="w-full h-full object-contain" />
+        </div>
+        <h3 className="text-xl sm:text-2xl text-black notoSerifRegular font-normal leading-snug">
+          Relationships Over <br /> Transactions
+        </h3>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* 4. WHAT SETS US APART
       <section className="py-20 bg-white w-full border-b border-black/10">
@@ -130,39 +173,101 @@ export default function AboutUsPage() {
 </section>
 
       {/* 5. OUR PROCESS */}
-      <section className="py-20 bg-[#FAF5EF] border-b border-black/10 w-full">
-        <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-full mx-auto">
-          <div className="mb-14">
-            <span className="text-[#FA9632] text-xl block mb-2 notoSerifBold">
-              Our Process
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-black notoSerifBold">
-              What Working Together Looks Like
-            </h2>
-          </div>
+<section className="py-24 bg-[#FAF5EF] border-b border-black/10 w-full text-center">
+  <div className="w-full px-4 sm:px-8 lg:px-12 xl:px-16 max-w-7xl mx-auto">
+    
+    {/* Section Header with Decorative Lines */}
+    <div className="mb-20">
+      <div className="flex items-center justify-center gap-4 mb-3">
+        <div className="h-[2px] w-16 sm:w-24 bg-[#FA9632]" />
+        <span className="text-[#FA9632] text-xl font-bold notoSerifBold">
+          Our Process
+        </span>
+        <div className="h-[2px] w-16 sm:w-24 bg-[#FA9632]" />
+      </div>
+      <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-black notoSerifBold">
+        What Working Together Looks Like
+      </h2>
+    </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="bg-white rounded-2xl p-8 sm:p-10 border border-black/5 shadow-xs flex flex-col justify-between"
-              >
-                <div>
-                  <span className="text-4xl sm:text-5xl font-black text-[#FA9632] block mb-6 notoSerifBold">
-                    {step.step}
-                  </span>
-                  <h3 className="text-lg sm:text-xl font-black text-black tracking-wide notoSerifBold mb-4 uppercase">
-                    {step.title}
-                  </h3>
-                </div>
-                <p className="text-base text-black/80 georgiaRegular leading-relaxed mt-4">
-                  {step.desc}
-                </p>
-              </div>
-            ))}
-          </div>
+    {/* 3 Process Cards */}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+      
+      {/* Step 01 */}
+      <div className="bg-[#FAF5EF] rounded-[2.5rem] border-2 border-black p-8 sm:p-10 pt-16 relative flex flex-col items-center justify-between text-center min-h-[540px] shadow-xs">
+        {/* Floating Circle Step Badge */}
+        <div className="absolute -top-10 left-12 w-20 h-20 rounded-full bg-[#FAF5EF] border-2 border-black flex items-center justify-center z-10 shadow-xs">
+          <span className="text-3xl font-black text-black notoSerifBold">
+            01
+          </span>
         </div>
-      </section>
+
+        <div className="w-full flex flex-col items-center">
+          <div className="w-20 h-20 mb-8 flex items-center justify-center">
+            <img src={bulb} alt="Understanding Before Advising" className="w-full h-full object-contain" />
+          </div>
+          <h3 className="text-xl sm:text-2xl font-black text-black notoSerifBold tracking-tight mb-8 uppercase leading-snug">
+            UNDERSTANDING <br /> BEFORE ADVISING
+          </h3>
+        </div>
+
+        {/* Cream Peach Inner Card Container */}
+        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+          Every relationship begins with listening. Before offering guidance, we take the time to understand where you are today, what matters most and where you'd like to go.
+        </div>
+      </div>
+
+      {/* Step 02 */}
+      <div className="bg-[#FAF5EF] rounded-[2.5rem] border-2 border-black p-8 sm:p-10 pt-16 relative flex flex-col items-center justify-between text-center min-h-[540px] shadow-xs">
+        {/* Floating Circle Step Badge */}
+        <div className="absolute -top-10 left-12 w-20 h-20 rounded-full bg-[#FAF5EF] border-2 border-black flex items-center justify-center z-10 shadow-xs">
+          <span className="text-3xl font-black text-black notoSerifBold">
+            02
+          </span>
+        </div>
+
+        <div className="w-full flex flex-col items-center">
+          <div className="w-20 h-20 mb-8 flex items-center justify-center">
+            <img src={brain} alt="Thoughtful Solutions" className="w-full h-full object-contain" />
+          </div>
+          <h3 className="text-xl sm:text-2xl font-black text-black notoSerifBold tracking-tight mb-8 uppercase leading-snug">
+            THOUGHTFUL <br /> SOLUTIONS
+          </h3>
+        </div>
+
+        {/* Cream Peach Inner Card Container */}
+        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+          Once we understand your needs, we bring everything together into practical, easy-to-understand solutions that help make financial decisions simpler and more confident.
+        </div>
+      </div>
+
+      {/* Step 03 */}
+      <div className="bg-[#FAF5EF] rounded-[2.5rem] border-2 border-black p-8 sm:p-10 pt-16 relative flex flex-col items-center justify-between text-center min-h-[540px] shadow-xs">
+        {/* Floating Circle Step Badge */}
+        <div className="absolute -top-10 left-12 w-20 h-20 rounded-full bg-[#FAF5EF] border-2 border-black flex items-center justify-center z-10 shadow-xs">
+          <span className="text-3xl font-black text-black notoSerifBold">
+            03
+          </span>
+        </div>
+
+        <div className="w-full flex flex-col items-center">
+          <div className="w-20 h-20 mb-8 flex items-center justify-center">
+            <img src={bulbHand} alt="Guidance That Continues" className="w-full h-full object-contain" />
+          </div>
+          <h3 className="text-xl sm:text-2xl font-black text-black notoSerifBold tracking-tight mb-8 uppercase leading-snug">
+            GUIDANCE THAT <br /> CONTINUES
+          </h3>
+        </div>
+
+        {/* Cream Peach Inner Card Container */}
+        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+          Life doesn't stand still, and neither should financial guidance. As your circumstances evolve, we'll continue helping you navigate important decisions with confidence.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
       {/* 6. BOTTOM CTA SECTION */}
       <section className="py-20 bg-white border-b border-black w-full">
