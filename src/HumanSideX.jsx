@@ -35,15 +35,15 @@ export default function HumanSideX() {
           </p>
 
           {storyData.highlightText && (
-            <p className="text-sm sm:text-base font-black tracking-wide text-[#FA9632] uppercase notoSerifBold pt-2">
+            <p className="text-sm sm:text-base font-black tracking-wide text-[#FACC15] uppercase notoSerifBold pt-2">
               {storyData.highlightText}
             </p>
           )}
 
           {storyData.calloutBody && (
-            <div className="relative pl-6 py-3 border-l-4 border-[#FA9632] bg-black/40 backdrop-blur-sm rounded-r-2xl max-w-2xl mt-8">
+            <div className="relative pl-6 py-3 border-l-4 border-[#FACC15] bg-black/40 backdrop-blur-sm rounded-r-2xl max-w-2xl mt-8">
               {storyData.calloutTitle && (
-                <span className="text-[18px] sm:text-[18px] font-black uppercase tracking-wider text-[#FA9632] block mb-2 notoSerifBold">
+                <span className="text-[18px] sm:text-[18px] font-black uppercase tracking-wider text-[#FACC15] block mb-2 notoSerifBold">
                   {storyData.calloutTitle}
                 </span>
               )}

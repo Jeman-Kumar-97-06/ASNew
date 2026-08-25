@@ -437,7 +437,7 @@ export default function ServicesPage() {
             </div>
           </div>
 
-          <div className="space-y-6 text-base sm:text-lg lg:text-xl font-medium text-black/90 max-w-6xl leading-relaxed georgiaRegular">
+          <div className="space-y-6 text-base sm:text-lg lg:text-xl font-medium text-black/90 max-w-full leading-relaxed georgiaRegular">
             <p>
               Wherever you are in life, a thoughtful conversation about your goals, your responsibilities, and the future you want to build is always a good place to start. We would love to be part of that journey with you.
             </p>
