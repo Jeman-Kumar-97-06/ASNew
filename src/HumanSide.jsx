@@ -45,9 +45,9 @@ export default function HumanSidePage() {
             Explore the Human Side
           </span>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-black notoSerifBold leading-tight mb-4">
-            Behind every <span className="text-[#FACC15]">financial decision</span>, there is a story.
+            Behind every <span className="text-[#ff8d00]">financial decision</span>, there is a story.
           </h1>
-          <p className="text-[24px] sm:text-[24px] text-black georgiaBold max-w-7xl leading-relaxed mb-2">
+          <p className="text-[24px] sm:text-[24px] text-black georgiaRegular max-w-7xl leading-relaxed mb-2">
             Money often becomes a reflection of the lives we lead, the responsibilities we carry, and the future we hope to create. These are some of the questions, concerns, and experiences that many people quietly carry through different stages of life.
           </p>
         </div>
@@ -83,17 +83,17 @@ export default function HumanSidePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Card 3 */}
                 <Link 
-                  to='/human-side/0'
+                  to='/human-side/13'
                   className="cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.02] w-full h-[400px] rounded-[1.5rem] bg-cover bg-center relative overflow-hidden flex flex-col justify-end p-5 text-white group cursor-pointer shadow-sm"
                   style={{ backgroundImage: `url(${cardImages.card3})` }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   <div className="relative z-10">
                     <h3 className="text-3xl sm:text-3xl font-bold notoSerifBold leading-tight text-white">
-                      "I Don't Want My Children to Compromise Like I Did."
+                      "I Don't Want to Depend on Anyone in Old Age."
                     </h3>
                     <p className="text-[17px] sm:text-[17px] text-white georgiaRegular leading-relaxed">
-                      Financial losses can take away more than money. They can shake confidence, identity, and hope.
+                      Financial dependence in old age doesn't arrive suddenly — it arrives slowly, through every year a plan was postponed.
                     </p>
                   </div>
                 </Link>
@@ -207,17 +207,17 @@ export default function HumanSidePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {/* Card 8 */}
                 <Link
-                  to='/human-side/3'
+                  to='/human-side/14'
                   className="cursor-pointer transition-transform duration-500 ease-out hover:scale-[1.02] w-full h-[500px] rounded-[1.5rem] bg-cover bg-center relative overflow-hidden flex flex-col justify-end p-5 text-white group cursor-pointer shadow-sm"
                   style={{ backgroundImage: `url(${cardImages.card8})` }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                   <div className="relative z-10">
                     <h3 className="text-3xl sm:text-3xl font-bold notoSerifBold leading-tight text-white">
-                      "I Don't Want My Children to Compromise Like I Did."
+                      "Life Changed Overnight. How Do I Start Again Financially?"
                     </h3>
                     <p className="text-[17px] sm:text-[17px] text-white georgiaRegular leading-relaxed">
-                      The deepest financial fear of a self-made parent is not poverty - it is watching their children carry the same weight they once carried alone.
+                      A divorce, a job loss, or an illness can reset everything — and the hardest part is not knowing which financial step to take first.
                     </p>
                   </div>
                 </Link>

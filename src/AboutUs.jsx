@@ -89,7 +89,7 @@ export default function AboutUsPage() {
   <div className="absolute inset-0 bg-black/40 z-10" />
 
   {/* Text Content */}
-  <div className="relative z-20 w-full px-4 sm:px-8 lg:px-12 max-w-6xl mx-auto pt-28 pb-16">
+  <div className="relative z-20 w-full px-4 sm:px-8 lg:px-12 max-w-8xl mx-auto pt-28 pb-16">
     <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black text-white notoSerifBold leading-[1.2] drop-shadow-lg">
       We Don't Begin with Your <span className="text-[#FA9632]">Portfolio.</span> <br />
       We Begin with <span className="text-[#FA9632]">You.</span>
@@ -107,7 +107,7 @@ export default function AboutUsPage() {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       
       {/* Card 1 */}
-      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+      <div className="rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
         <div className="w-24 h-24 mb-6 flex items-center justify-center">
           <img src={iconListen} alt="Listen Before We Recommend" className="w-full h-full object-contain" />
         </div>
@@ -117,7 +117,7 @@ export default function AboutUsPage() {
       </div>
 
       {/* Card 2 */}
-      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+      <div className=" rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
         <div className="w-24 h-24 mb-6 flex items-center justify-center">
           <img src={iconPurpose} alt="Purpose Before Performance" className="w-full h-full object-contain" />
         </div>
@@ -127,7 +127,7 @@ export default function AboutUsPage() {
       </div>
 
       {/* Card 3 */}
-      <div className="bg-white rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
+      <div className="rounded-3xl p-8 border-2 border-black flex flex-col items-center justify-center text-center min-h-[300px] shadow-sm">
         <div className="w-24 h-24 mb-6 flex items-center justify-center">
           <img src={iconRelationships} alt="Relationships Over Transactions" className="w-full h-full object-contain" />
         </div>
@@ -212,7 +212,7 @@ export default function AboutUsPage() {
         </div>
 
         {/* Cream Peach Inner Card Container */}
-        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+        <div className="w-full bg-[#f4dcc6] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
           Every relationship begins with listening. Before offering guidance, we take the time to understand where you are today, what matters most and where you'd like to go.
         </div>
       </div>
@@ -236,7 +236,7 @@ export default function AboutUsPage() {
         </div>
 
         {/* Cream Peach Inner Card Container */}
-        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+        <div className="w-full bg-[#f4dcc6] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
           Once we understand your needs, we bring everything together into practical, easy-to-understand solutions that help make financial decisions simpler and more confident.
         </div>
       </div>
@@ -260,7 +260,7 @@ export default function AboutUsPage() {
         </div>
 
         {/* Cream Peach Inner Card Container */}
-        <div className="w-full bg-[#F5DECE] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
+        <div className="w-full bg-[#f4dcc6] rounded-3xl p-6 sm:p-8 text-black/85 text-sm sm:text-base georgiaRegular leading-relaxed">
           Life doesn't stand still, and neither should financial guidance. As your circumstances evolve, we'll continue helping you navigate important decisions with confidence.
         </div>
       </div>
@@ -275,7 +275,7 @@ export default function AboutUsPage() {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 mb-12">
             <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-black leading-tight max-w-2xl notoSerifBold">
               Let's Start With What <br />
-              Matters To You!
+              <span className='text-[#FA9632]'>Matters</span> To You!
             </h2>
             <div className="shrink-0">
               <button className="bg-[#FACC15] text-black hover:bg-[#EAB308] px-8 py-4 rounded-2xl text-lg font-bold tracking-normal transition duration-200 shadow-sm whitespace-nowrap">

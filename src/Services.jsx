@@ -10,14 +10,14 @@ import RP from './assets/RP.jpg';
 import TP from './assets/TP.jpg';
 import Footer from './Footer';
 
-import card1 from './assets/Services/01.png';
-import card2 from './assets/Services/02.png';
-import card3 from './assets/Services/03.png';
-import card4 from './assets/Services/04.png';
-import card5 from './assets/Services/05.png';
-import card6 from './assets/Services/06.png';
-import card7 from './assets/Services/07.png';
-import card8 from './assets/Services/08.png';
+import card1 from './assets/Services/output1.png';
+import card2 from './assets/Services/output2.png';
+import card3 from './assets/Services/output3.png';
+import card4 from './assets/Services/output4.png';
+import card5 from './assets/Services/output5.png';
+import card6 from './assets/Services/output6.png';
+import card7 from './assets/Services/output7.png';
+import card8 from './assets/Services/output8.png';
 
 export default function ServicesPage() {
   const timelineRef = useRef(null);

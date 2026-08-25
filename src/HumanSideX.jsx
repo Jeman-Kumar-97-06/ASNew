@@ -41,13 +41,13 @@ export default function HumanSideX() {
           )}
 
           {storyData.calloutBody && (
-            <div className="relative pl-6 py-3 border-l-4 border-[#FACC15] bg-black/40 backdrop-blur-sm rounded-r-2xl max-w-2xl mt-8">
+            <div className="relative pl-6 py-3 border-l-4 border-[#FA9632] bg-black/40 backdrop-blur-sm rounded-r-2xl max-w-2xl mt-8">
               {storyData.calloutTitle && (
-                <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#FA9632] block mb-2 notoSerifBold">
+                <span className="text-[18px] sm:text-[18px] font-black uppercase tracking-wider text-[#FA9632] block mb-2 notoSerifBold">
                   {storyData.calloutTitle}
                 </span>
               )}
-              <p className="text-xs sm:text-sm text-white/85 georgiaRegular leading-relaxed">
+              <p className="text-[17px] sm:text-[17px] text-white/85 georgiaRegular leading-relaxed">
                 {storyData.calloutBody}
               </p>
             </div>

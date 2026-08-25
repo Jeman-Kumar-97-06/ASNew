@@ -5,12 +5,14 @@ import ServicesPage from './Services.jsx'
 import TestimonialsPage from './Testimonials.jsx'
 import AboutUsPage from './AboutUs.jsx'
 import HumanSideX from "./HumanSideX.jsx";
+import ScrollToTop from "./ScrollToTop.jsx";
 
 
 function App() {
   return (
     <>
       <BrowserRouter>
+        <ScrollToTop/>
         <Routes>
           <Route path='/' element={<AssetElixirLandingPage/>}/>
           <Route path='/humanside' element={<HumanSidePage/>}/>

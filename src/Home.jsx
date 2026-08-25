@@ -439,7 +439,7 @@ export default function AssetElixirLandingPage() {
                 I Don't Want to Depend on Anyone in Old Age.
               </h3>
               <p className="text-xs text-white/70 leading-normal notoSerifRegular line-clamp-2">
-                For many people, maintaining dignity and independence matters as much as wealth itself.  
+                Financial dependence in old age doesn't arrive suddenly — it arrives slowly, through every year a plan was postponed.
               </p>
             </div>
           </div>
@@ -454,7 +454,7 @@ export default function AssetElixirLandingPage() {
                 I Lost Everything Once. Can I Rebuild My Life Again?
               </h3>
               <p className="text-xs text-white/70 leading-normal notoSerifRegular line-clamp-2">
-                Financial losses can take away more than money. They can shake confidence, identity, and hope.   
+                Losing it all doesn't just empty a bank account — it can quietly convince a person that starting over is no longer possible for them.  
               </p>
             </div>
           </div>
@@ -475,7 +475,7 @@ export default function AssetElixirLandingPage() {
               I Earn Well. Why Does Money Still Feel Tight?
             </h3>
             <p className="text-xs text-white/70 leading-normal notoSerifRegular line-clamp-2">
-              As income grows, responsibilities, expectations, and lifestyle often grow even faster.                    
+              Earning more without a structure in place doesn't solve the problem - it just makes the gap between income and peace feel more confusing.                    
             </p>
           </div>
         </div>
@@ -490,7 +490,7 @@ export default function AssetElixirLandingPage() {
               I've Always Managed Everything Alone. What Happens If I Am Not There?
             </h3>
             <p className="text-xs text-white/70 leading-normal notoSerifRegular line-clamp-2">
-              Managing finances alone can feel overwhelming. But what happens when there is no one else to take charge?   
+              Being the strong one for everyone else can mean being the one person whose own future was never fully planned for. 
             </p>
           </div>
         </div>

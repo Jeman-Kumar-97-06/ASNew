@@ -1,16 +1,16 @@
-import i01 from '../assets/HumanSide169/01.jpg';
-import i02 from '../assets/HumanSide169/02.jpg';
-import i03 from '../assets/HumanSide169/03.jpg';
-import i04 from '../assets/HumanSide169/04.jpg';
-import i05 from '../assets/HumanSide169/05.jpg';
-import i06 from '../assets/HumanSide169/06.jpg';
-import i07 from '../assets/HumanSide169/07.jpg';
-import i08 from '../assets/HumanSide169/08.jpg';
-import i09 from '../assets/HumanSide169/09.jpg';
-import i10 from '../assets/HumanSide169/10.jpg';
-import i11 from '../assets/HumanSide169/11.jpg';
-import i12 from '../assets/HumanSide169/12.jpg';
-import i13 from '../assets/HumanSide169/13.jpg'; // If you have 13 images
+import i01 from '../assets/HumanSide169/HS01.jpg';
+import i02 from '../assets/HumanSide169/HS02.jpg';
+import i03 from '../assets/HumanSide169/HS03.jpg';
+import i04 from '../assets/HumanSide169/HS04.jpg';
+import i05 from '../assets/HumanSide169/HS05.jpg';
+import i06 from '../assets/HumanSide169/HS06.jpg';
+import i07 from '../assets/HumanSide169/HS07.jpg';
+import i08 from '../assets/HumanSide169/HS08.jpg';
+import i09 from '../assets/HumanSide169/HS09.jpg';
+import i10 from '../assets/HumanSide169/HS10.jpg';
+import i11 from '../assets/HumanSide169/HS11.jpg';
+import i12 from '../assets/HumanSide169/HS12.jpg';
+import i13 from '../assets/HumanSide169/HS13.jpg'; // If you have 13 images
 
 export const humanSideStories = [
     {
@@ -41,15 +41,6 @@ export const humanSideStories = [
     calloutBody   : "It requires a debt clearance timeline, a parallel small savings habit, and emotional permission to start small without feeling like you've failed again. Many people who rebuilt did it one SIP and one settled loan at a time.",
     image         : i02
   },
-  {
-    id            : "3",
-    title         : "I Don't Want My Children to Compromise Like I Did.",
-    story         : "Deepak grew up sharing one room with three siblings. He knows what it feels like to want something and be told \"next year.\" He built a life from nothing and his children will never know what that felt like. That's exactly what keeps him up at night.\n\nHe invests in their education, their activities, their future. But he invests nothing in his own retirement — because \"they come first.\" He doesn't realise that a father without a retirement plan eventually becomes a burden to the children he sacrificed everything for.",
-    highlightText : "The greatest gift you can give your children is never becoming their financial responsibility.",
-    calloutTitle  : "THE REAL QUESTION",
-    calloutBody   : "Saving for your retirement is not selfishness. It's the last — and most important — thing you do for them. A parent with no retirement plan doesn't protect their children. They eventually become their children's biggest financial decision.",
-    image         : i08
- },
   {
     id            : "4",
     title         : "I've Always Managed Everything Alone. What Happens If I'm Not There?",
@@ -130,5 +121,23 @@ export const humanSideStories = [
     calloutTitle  : "THE REAL QUESTION",
     calloutBody   : "A 6-month emergency fund is not a savings target. It is the difference between a family that survives a crisis and one that is permanently changed by it. It means the EMI still gets paid. The CIBIL stays intact. The SIP restarts when things stabilise. It means the day work suddenly stops — doesn't have to be the day everything else stops too.",
     image         : i12
+  },
+  {
+    id            : "13",
+    title         : "I Don't Want to Depend on Anyone in Old Age.",
+    story         : "Financial dependence in old age doesn't arrive suddenly — it arrives slowly, through every year a plan was postponed. Mrs. Sharma is 62. Her late husband handled all their finances. She is learning — for the first time — how to read a mutual fund statement, what a nominee form is, and what FD rates at three different banks mean. She is not confused. She is determined. She has watched friends become financially dependent on their children. She has watched that dependency slowly change the relationship. She will not be that person.",
+    highlightText : "It's never too late to build the plan that keeps your dignity intact.",
+    calloutTitle  : "THE REAL QUESTION",
+    calloutBody   : "Financial independence in old age rests on four things: a monthly income that doesn't require selling assets → a health plan that doesn't lean on children → an emergency fund that doesn't need to be requested → a will that doesn't create confusion. Any of these can be built at any age.",
+    image         : i08
+  },
+  {
+    id            : "14",
+    title         :"Life Changed Overnight. How Do I Start Again Financially?",
+    story         :"A divorce, a job loss, or an illness can reset everything — and the hardest part is not knowing which financial step to take first. Ananya's divorce was finalised eight months ago. She has custody of her daughter, a rented flat, a salary she hasn't negotiated in three years, and financial accounts she never paid attention to when they were joint. She is starting over at 40. She's not asking for sympathy. She's asking where to begin — and nobody in her life has an answer because nobody has ever done this either.",
+    highlightText :"The hardest part is not the math. It's believing the math still works in your favour.",
+    calloutTitle  :"THE REAL QUESTION",
+    calloutBody   :" Starting over after a life event always begins with three steps: understand what you have → understand what you owe → protect what matters most first. The plan rebuilds from there. One decision at a time.",
+    image         : i06
   }
 ]
